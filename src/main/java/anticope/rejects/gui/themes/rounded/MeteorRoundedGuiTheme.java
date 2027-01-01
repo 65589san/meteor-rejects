@@ -76,6 +76,13 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
             .build()
     );
 
+    public final Setting<Boolean> classicControls = sgGeneral.add(new BoolSetting.Builder()
+            .name("classic-controls")
+            .description("Use the beveled buttons and controls from the Minecraft Java Edition GUI.")
+            .defaultValue(true)
+            .build()
+    );
+
     public final Setting<Boolean> hideHUD = sgGeneral.add(new BoolSetting.Builder()
             .name("hide-HUD")
             .description("Hide HUD when in GUI.")
@@ -96,16 +103,19 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
 
     // Colors
 
-    public final Setting<SettingColor> accentColor = color("accent", "Main color of the GUI.", new SettingColor(135, 0, 255));
-    public final Setting<SettingColor> checkboxColor = color("checkbox", "Color of checkbox.", new SettingColor(135, 0, 255));
+    public final Setting<SettingColor> accentColor = color("accent", "Main color of the GUI.", new SettingColor(255, 170, 0));
+    public final Setting<SettingColor> checkboxColor = color("checkbox", "Color of checkbox.", new SettingColor(255, 170, 0));
     public final Setting<SettingColor> plusColor = color("plus", "Color of plus button.", new SettingColor(255, 255, 255));
     public final Setting<SettingColor> minusColor = color("minus", "Color of minus button.", new SettingColor(255, 255, 255));
     public final Setting<SettingColor> favoriteColor = color("favorite", "Color of checked favorite button.", new SettingColor(255, 255, 0));
+    public final Setting<SettingColor> dangerColor = color("danger", "Color of controls awaiting confirmation.", new SettingColor(255, 85, 85));
+    public final Setting<SettingColor> controlHighlightColor = color("control-highlight", "Light edge of classic controls.", new SettingColor(170, 170, 170));
+    public final Setting<SettingColor> controlShadowColor = color("control-shadow", "Dark edge of classic controls.", new SettingColor(35, 35, 35));
 
     // Text
 
     public final Setting<SettingColor> textColor = color(sgTextColors, "text", "Color of text.", new SettingColor(255, 255, 255));
-    public final Setting<SettingColor> textSecondaryColor = color(sgTextColors, "text-secondary-text", "Color of secondary text.", new SettingColor(150, 150, 150));
+    public final Setting<SettingColor> textSecondaryColor = color(sgTextColors, "text-secondary-text", "Color of secondary text.", new SettingColor(170, 170, 170));
     public final Setting<SettingColor> textHighlightColor = color(sgTextColors, "text-highlight", "Color of text highlighting.", new SettingColor(45, 125, 245, 100));
     public final Setting<SettingColor> titleTextColor = color(sgTextColors, "title-text", "Color of title text.", new SettingColor(255, 255, 255));
     public final Setting<SettingColor> loggedInColor = color(sgTextColors, "logged-in-text", "Color of logged in account name.", new SettingColor(45, 225, 45));
@@ -116,37 +126,37 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
     public final ThreeStateColorSetting backgroundColor = new ThreeStateColorSetting(
             sgBackgroundColors,
             "background",
-            new SettingColor(20, 20, 20, 200),
-            new SettingColor(30, 30, 30, 200),
-            new SettingColor(40, 40, 40, 200)
+            new SettingColor(48, 48, 48, 230),
+            new SettingColor(58, 58, 58, 230),
+            new SettingColor(38, 38, 38, 230)
     );
 
-    public final Setting<SettingColor> moduleBackground = color(sgBackgroundColors, "module-background", "Color of module background when active.", new SettingColor(50, 50, 50));
+    public final Setting<SettingColor> moduleBackground = color(sgBackgroundColors, "module-background", "Color of module background when active.", new SettingColor(75, 75, 75));
 
     // Outline
 
     public final ThreeStateColorSetting outlineColor = new ThreeStateColorSetting(
             sgOutline,
             "outline",
-            new SettingColor(0, 0, 0),
-            new SettingColor(10, 10, 10),
-            new SettingColor(20, 20, 20)
+            new SettingColor(25, 25, 25),
+            new SettingColor(35, 35, 35),
+            new SettingColor(45, 45, 45)
     );
 
     // Separator
 
     public final Setting<SettingColor> separatorText = color(sgSeparator, "separator-text", "Color of separator text", new SettingColor(255, 255, 255));
-    public final Setting<SettingColor> separatorCenter = color(sgSeparator, "separator-center", "Center color of separators.", new SettingColor(255, 255, 255));
-    public final Setting<SettingColor> separatorEdges = color(sgSeparator, "separator-edges", "Color of separator edges.", new SettingColor(225, 225, 225, 150));
+    public final Setting<SettingColor> separatorCenter = color(sgSeparator, "separator-center", "Center color of separators.", new SettingColor(170, 170, 170));
+    public final Setting<SettingColor> separatorEdges = color(sgSeparator, "separator-edges", "Color of separator edges.", new SettingColor(70, 70, 70, 220));
 
     // Scrollbar
 
     public final ThreeStateColorSetting scrollbarColor = new ThreeStateColorSetting(
             sgScrollbar,
             "Scrollbar",
-            new SettingColor(30, 30, 30, 200),
-            new SettingColor(40, 40, 40, 200),
-            new SettingColor(50, 50, 50, 200)
+            new SettingColor(35, 35, 35, 230),
+            new SettingColor(45, 45, 45, 230),
+            new SettingColor(25, 25, 25, 230)
     );
 
     // Slider
@@ -154,12 +164,12 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
     public final ThreeStateColorSetting sliderHandle = new ThreeStateColorSetting(
             sgSlider,
             "slider-handle",
-            new SettingColor(0, 255, 180),
-            new SettingColor(0, 240, 165),
-            new SettingColor(0, 225, 150)
+            new SettingColor(255, 190, 45),
+            new SettingColor(255, 170, 0),
+            new SettingColor(220, 135, 0)
     );
 
-    public final Setting<SettingColor> sliderLeft = color(sgSlider, "slider-left", "Color of slider left part.", new SettingColor(0, 150, 80));
+    public final Setting<SettingColor> sliderLeft = color(sgSlider, "slider-left", "Color of slider left part.", new SettingColor(255, 170, 0));
     public final Setting<SettingColor> sliderRight = color(sgSlider, "slider-right", "Color of slider right part.", new SettingColor(50, 50, 50));
 
     // Starscript
@@ -222,7 +232,7 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
 
     @Override
     protected WConfirmedButton confirmedButton(String s, String s1, GuiTexture guiTexture) {
-        return null;
+        return w(new WMeteorConfirmedButton(s, s1, guiTexture));
     }
 
     @Override
@@ -232,7 +242,7 @@ public class MeteorRoundedGuiTheme extends GuiTheme {
 
     @Override
     public WConfirmedMinus confirmedMinus() {
-        return null;
+        return w(new WMeteorConfirmedMinus());
     }
 
     @Override
