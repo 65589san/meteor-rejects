@@ -18,6 +18,19 @@ public interface MeteorWidget extends BaseWidget {
 
     default void renderBackground(GuiRenderer renderer, WWidget widget, boolean pressed, boolean mouseOver) {
         MeteorRoundedGuiTheme theme = theme();
+        if (theme.classicControls.get()) {
+            double edge = theme.scale(1);
+            Color light = pressed ? theme.controlShadowColor.get() : theme.controlHighlightColor.get();
+            Color dark = pressed ? theme.controlHighlightColor.get() : theme.controlShadowColor.get();
+
+            renderer.quad(widget, theme.backgroundColor.get(pressed, mouseOver));
+            renderer.quad(widget.x, widget.y, widget.width, edge, light);
+            renderer.quad(widget.x, widget.y, edge, widget.height, light);
+            renderer.quad(widget.x, widget.y + widget.height - edge, widget.width, edge, dark);
+            renderer.quad(widget.x + widget.width - edge, widget.y, edge, widget.height, dark);
+            return;
+        }
+
         int r = theme.roundAmount();
         double s = theme.scale(2);
         Color outlineColor = theme.outlineColor.get(pressed, mouseOver);
