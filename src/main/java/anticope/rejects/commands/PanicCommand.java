@@ -15,9 +15,22 @@ public class PanicCommand extends Command {
     @Override
     public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
         builder.executes(context -> {
-            new ArrayList<>(Modules.get().getActive()).forEach(Module::toggle);
+            disableModules();
 
             return SINGLE_SUCCESS;
         });
+
+        builder.then(literal("rejoin").executes(context -> {
+            disableModules();
+            if (!new ReconnectCommand().reconnect()) {
+                info("Disabled all modules, but you are not connected to a multiplayer server.");
+            }
+
+            return SINGLE_SUCCESS;
+        }));
+    }
+
+    private void disableModules() {
+        new ArrayList<>(Modules.get().getActive()).forEach(Module::toggle);
     }
 }
