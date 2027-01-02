@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5
+
+- Add `.panic rejoin` to disable all active modules and reconnect to the current multiplayer server.
+- Add `.rejoin` as an alias for `.reconnect`.
+
 ## 0.4
 
 - Restyle the Meteor Rounded theme with a charcoal, gray, and Minecraft-gold palette.
